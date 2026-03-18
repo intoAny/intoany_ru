@@ -1,0 +1,62 @@
+# image: node:22.21.1
+
+# stages:
+#   - build
+#   - deploy
+
+# build:
+#   stage: build
+#   script:
+#     - npm install
+#     - npm run build
+#   artifacts:
+#     paths:
+#       - dist/
+#   cache:
+#     paths:
+#       - node_modules/
+
+# pages:
+#   stage: deploy
+#   dependencies:
+#     - build
+#   script:
+#     - mkdir -p public
+#     - cp -r dist/* public/
+#   artifacts:
+#     paths:
+#       - public/
+#   only:
+#     - main
+
+
+
+image: node:22
+
+stages:
+  - build
+  - deploy
+
+cache:
+  paths:
+    - node_modules/
+
+build:
+  stage: build
+  script:
+    - npm ci
+    - npm run build
+  artifacts:
+    paths:
+      - dist/
+
+pages:
+  stage: deploy
+  script:
+    - mkdir public
+    - cp -r dist/* public/
+  artifacts:
+    paths:
+      - public/
+  only:
+    - main
